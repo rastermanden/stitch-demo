@@ -8,6 +8,7 @@
         <RouterLink
           to="/shop"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
+          active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Shop</RouterLink>
         <a
           href="#"
@@ -16,6 +17,7 @@
         <RouterLink
           to="/about"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
+          active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Story</RouterLink>
         <a
           href="#"
@@ -49,9 +51,19 @@
     v-if="mobileMenuOpen"
     class="fixed top-[65px] left-0 w-full z-40 md:hidden bg-parchment/95 backdrop-blur-md border-t border-terracotta/10 px-8 py-6 flex flex-col gap-6"
   >
-    <RouterLink to="/shop" class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors" @click="mobileMenuOpen = false">Shop</RouterLink>
+    <RouterLink
+      to="/shop"
+      class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors duration-300"
+      active-class="text-terracotta font-semibold"
+      @click="mobileMenuOpen = false"
+    >Shop</RouterLink>
     <a href="#" class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors">Artists</a>
-    <RouterLink to="/about" class="font-body text-sm text-terracotta tracking-widest uppercase" @click="mobileMenuOpen = false">Story</RouterLink>
+    <RouterLink
+      to="/about"
+      class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors duration-300"
+      active-class="text-terracotta font-semibold"
+      @click="mobileMenuOpen = false"
+    >Story</RouterLink>
     <a href="#" class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors">Workshop</a>
   </div>
 </template>

@@ -1,23 +1,10 @@
 <template>
-  <!-- Sticky Nav -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#FAF7F2]/90 backdrop-blur-sm border-b border-[rgba(196,98,45,0.10)]">
-    <div class="max-w-screen-xl mx-auto px-8 h-20 flex items-center justify-between">
-      <RouterLink to="/" class="font-headline text-2xl tracking-widest text-[#C4622D] uppercase">Terra</RouterLink>
-      <div class="hidden md:flex items-center gap-10">
-        <RouterLink to="/shop" class="font-body text-sm uppercase tracking-widest text-stone-600 hover:text-[#C4622D] transition-colors">Shop</RouterLink>
-        <RouterLink to="/about" class="font-body text-sm uppercase tracking-widest text-stone-600 hover:text-[#C4622D] transition-colors">About</RouterLink>
-        <RouterLink to="/cart" class="relative font-body text-sm uppercase tracking-widest text-stone-600 hover:text-[#C4622D] transition-colors">
-          <span class="material-symbols-outlined text-xl">shopping_bag</span>
-          <span v-if="cartStore.itemCount > 0" class="absolute -top-2 -right-2 bg-[#C4622D] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ cartStore.itemCount }}</span>
-        </RouterLink>
-      </div>
-    </div>
-  </nav>
+  <AppNav />
 
   <div class="min-h-screen bg-[#FAF7F2]">
 
     <!-- Page Header -->
-    <div class="max-w-screen-xl mx-auto px-8 pt-36 pb-12">
+    <div class="max-w-screen-xl mx-auto px-8 pt-[65px] pb-12">
       <p class="font-body text-xs uppercase tracking-[0.3em] text-[#C4622D] mb-4">Terra Ceramics</p>
       <h1 class="font-headline text-6xl tracking-widest text-stone-900">Your Cart</h1>
       <p class="font-body text-stone-400 mt-2">{{ cartStore.itemCount }} {{ cartStore.itemCount === 1 ? 'item' : 'items' }}</p>
@@ -167,6 +154,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { products } from '@/data/products.js'
+import AppNav from '@/components/AppNav.vue'
 
 const cartStore = useCartStore()
 const suggestedProducts = computed(() => products.slice(0, 3))

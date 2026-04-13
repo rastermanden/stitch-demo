@@ -1,55 +1,10 @@
 <template>
-  <!-- TopNavBar -->
-  <nav class="fixed top-0 w-full z-50 bg-[#FAF7F2]/80 dark:bg-stone-950/80 backdrop-blur-md border-b border-[#C4622D]/10">
-    <div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
-      <div class="text-2xl font-bold tracking-[0.2em] text-[#C4622D] dark:text-[#E8A87C] uppercase font-headline">
-        Terra
-      </div>
-      <div class="hidden md:flex items-center gap-10">
-        <RouterLink
-          to="/shop"
-          class="text-[#C4622D] border-b-2 border-[#C4622D] pb-1 font-semibold tracking-widest uppercase text-sm"
-        >Shop</RouterLink>
-        <a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Artists</a>
-        <RouterLink
-          to="/about"
-          class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm"
-        >Story</RouterLink>
-        <a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Workshop</a>
-      </div>
-      <div class="flex items-center gap-6">
-        <button class="text-stone-600 dark:text-stone-400 hover:opacity-80 transition-opacity duration-300 active:scale-95 duration-150">
-          <span class="material-symbols-outlined" data-icon="search">search</span>
-        </button>
-        <button class="relative text-stone-600 dark:text-stone-400 hover:opacity-80 transition-opacity duration-300 active:scale-95 duration-150">
-          <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
-          <span
-            v-if="cartStore.itemCount > 0"
-            class="absolute -top-1.5 -right-1.5 bg-[#C4622D] text-white text-[10px] font-bold leading-none rounded-full w-4 h-4 flex items-center justify-center"
-          >{{ cartStore.itemCount }}</span>
-        </button>
-        <!-- Mobile menu toggle -->
-        <button
-          class="md:hidden text-stone-600 dark:text-stone-400 hover:opacity-80 transition-opacity"
-          @click="mobileMenuOpen = !mobileMenuOpen"
-        >
-          <span class="material-symbols-outlined">{{ mobileMenuOpen ? 'close' : 'menu' }}</span>
-        </button>
-      </div>
-    </div>
-    <!-- Mobile menu -->
-    <div v-if="mobileMenuOpen" class="md:hidden bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#C4622D]/10 px-8 py-6 flex flex-col gap-6">
-      <RouterLink to="/shop" class="text-[#C4622D] font-semibold tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">Shop</RouterLink>
-      <a class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Artists</a>
-      <RouterLink to="/about" class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">Story</RouterLink>
-      <a class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Workshop</a>
-    </div>
-  </nav>
+  <AppNav />
 
   <!-- Hero Section -->
   <section class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#C4622D] to-[#E8A87C]">
     <div class="absolute inset-0 grain-texture opacity-20 pointer-events-none"></div>
-    <div class="max-w-screen-2xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center pt-24 pb-12">
+    <div class="max-w-screen-2xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center pt-[65px] pb-12">
       <!-- Content Left -->
       <div class="md:col-span-7 z-10">
         <span class="inline-block bg-[#E8A87C] text-[#C4622D] px-6 py-2 rounded-full font-semibold tracking-wider text-sm mb-8 animate-fade-in shadow-xl">
@@ -190,12 +145,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { useCartStore } from '@/stores/cart'
-
-const cartStore = useCartStore()
-const mobileMenuOpen = ref(false)
+import AppNav from '@/components/AppNav.vue'
 </script>
 
 <style scoped>

@@ -1,49 +1,7 @@
 <template>
-  <!-- TopNavBar -->
-  <nav class="bg-[#FAF7F2]/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 docked full-width top-0 sticky z-50">
-    <div class="flex justify-between items-center w-full px-8 py-6 max-w-7xl mx-auto">
-      <RouterLink
-        to="/"
-        class="text-2xl font-semibold tracking-tighter text-[#C4622D] dark:text-[#E8A87C] font-headline"
-      >Terra</RouterLink>
-      <div class="hidden md:flex items-center space-x-12 tracking-[0.2em] uppercase font-light font-headline text-sm">
-        <RouterLink
-          to="/shop"
-          class="text-[#C4622D] dark:text-[#E8A87C] border-b-2 border-[#C4622D] pb-1 font-medium"
-        >Shop</RouterLink>
-        <RouterLink
-          to="/about"
-          class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors"
-        >About</RouterLink>
-        <a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors" href="#">Process</a>
-        <a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors" href="#">Contact</a>
-      </div>
-      <div class="flex items-center gap-6">
-        <button class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity">search</button>
-        <RouterLink to="/cart" class="relative">
-          <span class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity" data-icon="shopping_cart">shopping_cart</span>
-          <span
-            v-if="cartStore.itemCount > 0"
-            class="absolute -top-2 -right-2 bg-terracotta text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full"
-          >{{ cartStore.itemCount }}</span>
-        </RouterLink>
-        <!-- Mobile menu toggle -->
-        <button
-          class="md:hidden text-stone-600 dark:text-stone-400 hover:opacity-80 transition-opacity material-symbols-outlined"
-          @click="mobileMenuOpen = !mobileMenuOpen"
-        >{{ mobileMenuOpen ? 'close' : 'menu' }}</button>
-      </div>
-    </div>
-    <!-- Mobile menu -->
-    <div v-if="mobileMenuOpen" class="md:hidden bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#C4622D]/10 px-8 py-6 flex flex-col gap-6">
-      <RouterLink to="/shop" class="text-[#C4622D] font-semibold tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">Shop</RouterLink>
-      <RouterLink to="/about" class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">About</RouterLink>
-      <a class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Process</a>
-      <a class="text-stone-600 hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Contact</a>
-    </div>
-  </nav>
+  <AppNav />
 
-  <main class="max-w-7xl mx-auto px-8 pt-20">
+  <main class="max-w-7xl mx-auto px-8 pt-[65px]">
     <!-- Header Section -->
     <header class="mb-16 text-center">
       <h1 class="text-5xl md:text-7xl font-headline tracking-[0.15em] text-stone-800 mb-6">The Collection</h1>
@@ -134,9 +92,9 @@ import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { products } from '@/data/products'
+import AppNav from '@/components/AppNav.vue'
 
 const cartStore = useCartStore()
-const mobileMenuOpen = ref(false)
 const activeCategory = ref('all')
 
 const filterCategories = [

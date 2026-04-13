@@ -1,35 +1,7 @@
 <template>
-  <!-- TopNavBar -->
-  <nav class="fixed top-0 w-full z-50 bg-[#FAF7F2]/90 dark:bg-stone-900/90 backdrop-blur-xl border-b border-[#C4622D]/10">
-    <div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto w-full">
-      <div class="flex-1 flex gap-8">
-        <RouterLink
-          to="/shop"
-          class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-[#C4622D] font-bold border-b border-[#C4622D] pb-1"
-        >Shop</RouterLink>
-        <RouterLink
-          to="/about"
-          class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors"
-        >About</RouterLink>
-        <a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors" href="#">Story</a>
-        <a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors" href="#">Workshop</a>
-      </div>
-      <div class="flex-1 flex justify-center">
-        <RouterLink to="/" class="text-2xl font-['EB_Garamond'] tracking-[0.2em] text-[#C4622D] dark:text-[#C4622D]">TERRA</RouterLink>
-      </div>
-      <div class="flex-1 flex justify-end gap-6 items-center">
-        <RouterLink to="/cart" class="relative hover:opacity-70 transition-opacity duration-300 active:scale-95 text-[#C4622D]">
-          <span class="material-symbols-outlined">shopping_bag</span>
-          <span
-            v-if="cartStore.itemCount > 0"
-            class="absolute -top-1.5 -right-1.5 bg-[#C4622D] text-white text-[10px] font-bold leading-none rounded-full w-4 h-4 flex items-center justify-center"
-          >{{ cartStore.itemCount }}</span>
-        </RouterLink>
-      </div>
-    </div>
-  </nav>
+  <AppNav />
 
-  <main class="max-w-screen-2xl mx-auto px-8 pt-36 pb-32">
+  <main class="max-w-screen-2xl mx-auto px-8 pt-[65px] pb-32">
     <!-- Breadcrumb -->
     <nav class="mb-12 flex items-center gap-2 text-sm font-['Manrope'] text-stone-500">
       <RouterLink to="/" class="hover:text-[#C4622D] transition-colors">Home</RouterLink>
@@ -228,6 +200,7 @@ import { ref, computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart.js'
 import { products } from '@/data/products.js'
+import AppNav from '@/components/AppNav.vue'
 
 const route = useRoute()
 const cartStore = useCartStore()
