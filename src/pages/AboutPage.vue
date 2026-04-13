@@ -9,7 +9,7 @@
     <section class="relative h-screen flex items-center justify-center overflow-hidden">
       <!-- Background image -->
       <img
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmWRHdvPPvLEpLhGNqHlQ-FDMQ5U50LE-7bsD0t6GqXxiE3N4nRYoMnNGxzqR1VYmb8e5FHi8tCZJqM_hOz7_TBqHTJBQG_sULBRMzQjMqCBYhw7JvPPMpJYz5MuPEi2pRFHjWPgzZP4XHGIkqfFXpqiExjXFGXW7uRSJa8TP97i_ZVG8i3sLz_G_Kp2QmLq0FaF_Q2GeSBkr7u_iEkYFUHgzZJoTAbPqMDmzMwEcG3v3wMfAkc1PKXM"
+        src="/images/hero-bg.jpg"
         alt="Terra at the wheel"
         class="absolute inset-0 w-full h-full object-cover bg-stone-100"
       />
@@ -65,7 +65,7 @@
           <!-- Offset sand square behind image -->
           <div class="absolute -z-10 top-8 -left-8 w-full h-full bg-sand/20"></div>
           <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV7c38-6mT1GCiF5pBjlHX_YBXGSi9w6E67jlFZjHTl0LBhOIH0HLHw8w0z0T5ypivB7l1rMXi0y4FJiVHbTh6x8YHW4VWs7u7k6X8TqfD1dU4FiwOHoqJsqPZ8NuLq2q-gDIUfxmRg_cEFrF2lJ-lhYZCB38VWQbkWNJT0e0EhMTf9AqkRDCM_7YrG-FiyIufrfO_rQ0j2VNhFuBTAl_LoVRqbEG3lNvvpf1CtDPYHbB6a6OZiEO9U"
+            src="/images/about-portrait.jpg"
             alt="Terra — portrait"
             class="w-full aspect-square object-cover bg-stone-100 border-4 border-terracotta"
           />
@@ -110,7 +110,7 @@
           <div class="flex flex-col">
             <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPHH30H6X-dNmH5Xa_mevEFPp5Yg6q6yidpGpHpX-V7MFFV-R4h_G3TJd_SiFcaqSNQv6FjHJiRB_mK2x6M4E6qVWmAJbfZQbqZ2kzBpRYpS9t48rdPgKQhlEgMFE6Z_cRBcY_LiA7F8-Gt0RMFMUiX8mkCwIu2R5OkmEKX5s0i_1vbFQ7mQpFBKNFR0xXm9N1lBcLRnxk3Hpv8Yx6q0a-VGtflnPzz7CY50pAMGDdJNPFJZLMYDZnY"
+                src="/images/process-wedging.jpg"
                 alt="Wedging clay"
                 class="w-full h-full object-cover"
               />
@@ -125,7 +125,7 @@
           <div class="flex flex-col">
             <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk25DhwjXhzXMRNjFH5SYwOHanf3g3pVDQ5z8YNVD1GDPnJnQUeZXiCu3HJfj3lpOgM3HuCIc2k4IJgHD82mX5_D0WA3axs0RtZuKfJRVMqLSTDf3SJBtl_f0E0OHPXX_KXDRSwIbifTw0d5fLhFdmrXIYDNlUPNq7cG6WoDBBKbKqXHD4ZQEO_tq4DJO7UxfQTW7DjvW5LjDqQHMHGhJMnvEBdidT_yfk3Bx7OvIW-xRZrB4-0ZJKbk"
+                src="/images/process-throwing.jpg"
                 alt="Throwing on the wheel"
                 class="w-full h-full object-cover"
               />
@@ -140,7 +140,7 @@
           <div class="flex flex-col">
             <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGqQwq8oPBqfB9AKR_MLM-p37Sh_FKrwHmjJOFcMTqS6aK_HKkiOG3d_eT-9y07fP16pOHtaCHR6H7T7FLFcfxOGbifXDpQILKPFcvpKyHLp3jIQJyPd7hBqlQnApRNRz0JDyBaOXS1SZLHuRNGF4mQxSv6UrLMj3mZEpBcRGy9NlRVkWYMW0KarF6Kfnvpa9_Z-sXtVzxFpOfzuJDvgbhKRHG1x3FHRKyE2YMIZ7yMWXqnDU1Joxk4A"
+                src="/images/process-bisque.jpg"
                 alt="Bisque firing in kiln"
                 class="w-full h-full object-cover"
               />
@@ -155,7 +155,7 @@
           <div class="flex flex-col">
             <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbPjZoKYfAeFJEo5HN7k7f1F7RRXNivkEcKAA1GjqgjqH5wS0Kq94oMdOPbnIHDqE_9bPxTVwDuDgT_K-u0mJCb0JFP7HfPW-t-FQipnlqpobwrJXBCWHgpgtLe_Vc7zivw7kB78ZFoyvVFvnUcLcIU5tYFm9TQfkQDQVAqAaFIpMKEXXL6S3_IFmkB_jtlVjEIfnnNFHYJGrm8tKv2kGlbFa7_F73VN3bJjp_NfhCvxzrz7pSmLqPQ"
+                src="/images/process-glazing.jpg"
                 alt="Applying glaze"
                 class="w-full h-full object-cover"
               />
