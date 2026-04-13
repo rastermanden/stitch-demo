@@ -13,7 +13,10 @@
             to="/shop"
             class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300"
           >Shop</RouterLink>
-          <a href="#" class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300">Artists</a>
+          <RouterLink
+            to="/artist"
+            class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300"
+          >Artist</RouterLink>
           <RouterLink
             to="/about"
             class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300"

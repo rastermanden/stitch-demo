@@ -10,10 +10,11 @@
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
           active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Shop</RouterLink>
-        <a
-          href="#"
+        <RouterLink
+          to="/artist"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
-        >Artists</a>
+          active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
+        >Artist</RouterLink>
         <RouterLink
           to="/about"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
@@ -57,7 +58,12 @@
       active-class="text-terracotta font-semibold"
       @click="mobileMenuOpen = false"
     >Shop</RouterLink>
-    <a href="#" class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors">Artists</a>
+    <RouterLink
+      to="/artist"
+      class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors duration-300"
+      active-class="text-terracotta font-semibold"
+      @click="mobileMenuOpen = false"
+    >Artist</RouterLink>
     <RouterLink
       to="/about"
       class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors duration-300"
