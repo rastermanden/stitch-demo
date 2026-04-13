@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra | The Collection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: "#C4622D",
+                        sand: "#E8A87C",
+                        moss: "#2D6B5E",
+                        offwhite: "#FAF7F2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        headline: ["EB Garamond", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-auto-rows: 20px;
+            gap: 2rem;
+        }
+        .product-card-tall { grid-row-end: span 30; }
+        .product-card-short { grid-row-end: span 24; }
+        .product-card-medium { grid-row-end: span 27; }
+    </style>
+</head>
+<body class="bg-[#FAF7F2] font-body text-stone-800 leading-relaxed tracking-wide">
+<!-- TopNavBar -->
+<nav class="bg-[#FAF7F2]/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-7xl mx-auto">
+<a class="text-2xl font-semibold tracking-tighter text-[#C4622D] dark:text-[#E8A87C] font-headline" href="/">Terra</a>
+<div class="hidden md:flex items-center space-x-12 tracking-[0.2em] uppercase font-light font-headline text-sm">
+<a class="text-[#C4622D] dark:text-[#E8A87C] border-b-2 border-[#C4622D] pb-1 font-medium" href="#">Shop</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors" href="#">About</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors" href="#">Process</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#C4622D] transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity">search</button>
+<div class="relative">
+<span class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-terracotta text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">2</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-8 pt-20">
+<!-- Header Section -->
+<header class="mb-16 text-center">
+<h1 class="text-5xl md:text-7xl font-headline tracking-[0.15em] text-stone-800 mb-6">The Collection</h1>
+<p class="text-stone-600 text-lg font-light max-w-xl mx-auto">Every piece wheel-thrown and hand-finished in my studio</p>
+</header>
+<!-- Filters -->
+<div class="flex flex-wrap justify-center gap-3 mb-20">
+<button class="px-8 py-2 rounded-full bg-terracotta text-white font-medium transition-all shadow-sm">All</button>
+<button class="px-8 py-2 rounded-full bg-sand/20 text-terracotta border border-sand/30 hover:bg-sand/40 transition-all">Vases</button>
+<button class="px-8 py-2 rounded-full bg-sand/20 text-terracotta border border-sand/30 hover:bg-sand/40 transition-all">Bowls</button>
+<button class="px-8 py-2 rounded-full bg-sand/20 text-terracotta border border-sand/30 hover:bg-sand/40 transition-all">Mugs</button>
+<button class="px-8 py-2 rounded-full bg-sand/20 text-terracotta border border-sand/30 hover:bg-sand/40 transition-all">Plates</button>
+<button class="px-8 py-2 rounded-full bg-sand/20 text-terracotta border border-sand/30 hover:bg-sand/40 transition-all">Sculpture</button>
+</div>
+<!-- Product Grid (Masonry Simulation) -->
+<div class="masonry-grid pb-20">
+<!-- Item 1: Tall Vase -->
+<div class="product-card-tall group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Tall wheel-thrown terracotta vase with organic wavy neck and natural matte glaze finish on a neutral pedestal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxGPkZnJWyLsRF9YPsAzRn-WoCIJeJ2Se2XkYZJe_u8wipdl7guTWUuvJsbatf2J4_6voTE2lkmzEX4i7Yb7Bk-9kzh07wVbdN0rdHznzGVKeaqv4L7V7RppwHnJW74KvzwcGsEa8_N7UigigWVLu5suzo_ITU8dy4ZKpxGK8vjuhnQAgIN9GYo-B5A8tkqsGWVtgyz9y7H7Js96Gu5kY5zPBQOGPBRoPSEYTfltm8LqPMdol0eTQ20ok36bDg2VZiqi0FJnyYrrI"/>
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors"></div>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Ember Ridge Vase</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Matte terracotta, 12 inches</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$145.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Celadon Bowl -->
+<div class="product-card-medium group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Handcrafted wide shallow ceramic bowl with pale celadon crackle glaze and raw sandy outer rim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkvPAm9O2fLG5fLn1ZnrGmPjWpo2aFGHAMkt4XyhoA0ECuW5DyYrMXRbkZXGgczcX6TfivgEk2NsRRW2ih_FbNnZeW6ulwiui5BGP9pyNsivc7ALFM7plPJalbc2lOsvrPG5oxiJxyHuHsjLQ_DNvooTJJ_3nDXZ_Zp0jso7Vz1TVbZzPtqs-CJ5mr3qGrO1InY1XEx8Vr5hF9OTEhIanzP-e1UVm0cIiOVG_vYURywuRY4XZ8cDpqQwQcoeCbw4IcKquWwRdX4d8"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Seafoam Shallow Bowl</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Celadon crackle glaze</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$85.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Mug -->
+<div class="product-card-short group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Artisanal ceramic mug with chunky handle and speckled cream glaze against a soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAimhnRKJdjJSuue2X9jwzVnWFYp6nysmsY0m7abCaM1oAcJ2ik_rPlwH3-RM4TWxoicWyeDXyKkAWg3LEnXat6WXzp6spf49PyjbVYjQlZfiMg-JgHmsMJS7CMu1yt6cHl6JQIDzpLajXyJtjOLzVfquNGy0s3AZe4Kdg-j9vMmSljuRe1aWXoUUHcwT3vguOqkjtpfdcq7dOr68DscVq6vvVDq_t3DYJxkwTgKLyGPmSCCcESkpWkNzRBrrUJzaxFmILY4jPEiXU"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Morning Grit Mug</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Speckled cream stoneware</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$42.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Sculptural Piece -->
+<div class="product-card-tall group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist abstract ceramic sculpture in raw white clay with organic circular cutouts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWQXACeU-DZjTZT4OlsQ-4MHoARdnM6bsXjOF10Ebxs0j-yraeZ6G2RXbJbV90HKx1qvPL77TdafLhsJU9KrUzDIj9uV0a1mJtZqDpwHClE5SPSUXjxH7zPbskGKeoChL4Ti4kb4-xGIsTNaIhgucbA0VKD7GkmyapkrIutNoceEF5fg4cecoKE7DhR22nxNimQhLV8Y6yX_zt2V3CkC2HL6ZYgJsh-dKoMrgbdLKmlN3SW_2i9dN5dKp42W3okMrBOT8bk-T-6SY"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Lunar Form I</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Abstract unglazed sculpture</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$210.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 5: Plate Set -->
+<div class="product-card-medium group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Stack of hand-pressed ceramic dinner plates in various shades of earthy terracotta and ochre" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsAkoCzfC0FweRBytNlyzFzsz4qU0KHVbYBWxOafsx4xPxkjwPQdBfjEqT3U7oRGslEcqv6aoUCHVFP4uAxezTJN1tuppaSbnzxUrmCpgzVz0fmTX3PC2-LMDyh79-u2cKghYOWBj56ibscbQeFUIcTvTsuIYZw-Sb8rHJ9Sm708JzN--THN17_cz1zNmSSLZ4T2rRt0cZjTio-U8SwsIyXYTm2PdM-MSQnSx6CS7JHHQUQ9_gDXB6kOI0Jt6CE7UdMNwBhPGCseM"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Dune Plate Set</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Set of 4 earthy dinner plates</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$160.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 6: Pitcher -->
+<div class="product-card-tall group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Tall elegant ceramic water pitcher with a slender handle and deep forest green reactive glaze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr3wDLi0WhKy1hQty_ryaIXCDVqm8zbrm9VanSoldWPRFaeIZOHbo3dbmo14VkOlCPFmJKX9RNoL8a-AqZAtFeRN44InvLXTMxbv_gtr2kJ5vKwiCgJY1appuKCpzjbJbDnhQvLrxMSCAhqjVegVxD8wNNUiJA8dtQRfD88WetQJTxYdT77-JaddRhXI3ZFFbbyxUUoiG77tiis2H_jHokYlFBV_f21nt50BoyKUd1ts0082uUba0-DH6zQaxh_3belgv3LNRqVtU"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Verdant Pitcher</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Forest moss reactive glaze</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$95.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 7: Small Planter -->
+<div class="product-card-short group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Small desktop succulent planter with geometric carved patterns and raw clay texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrFfLXOirOBdOHI2H5oQ6V5WJPwjCavNLEnxnKvS8PO118YxZ-JYt5pavvTacxsVm11xyJZ1xZ1DBv_LCwsBghcBJz1Nkr4R1mt2QImGFeOhZaiBiEeAuknkccl1yk4NWqxzInkgT-6ChWAGK875vxiFkHOD2Gi_3WWRCJk-LIt4AYpFVSk5EzlPuB9S7XbcT-Md2Q6DZwg6CRcuzB6QMlavowvSS6NES2WC-vDMvEr5Lzj2zAYQASXzOiJz6tmkAp3G40y4Dpq5o"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Tetris Planter</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Carved unglazed stoneware</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$38.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 8: Sake Set -->
+<div class="product-card-medium group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Ceramic sake set including decanter and small cups with delicate blue and white wash" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsEQfoqoVYMyGxe1o6YwsdOfBAtsnjB0QOgIP--BdSH_lsYzrV2pPWIw9Hqy29vU9wf-OmXOMnHlPg0cx_Tcr9NzEJ2xreZkHMmdWVZ2Z1r8flegJYteMUwM2HzHsf4OqY0yutBCK3adHdu5BuCChfkWS7GjErXivkQnNOgiE2LXl1tZA7PKESOGczUARibdMcYPsQ7wl7Dhhl-XUCI-HOuq40X7rfTnGCrfOKFWxrP85LjRT3WWraOeGwb7R6PA2AP4TK6194SNQ"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Nara Sake Set</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Hand-painted porcelain set</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$115.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+<!-- Item 9: Bud Vase -->
+<div class="product-card-tall group cursor-pointer flex flex-col h-full">
+<div class="relative overflow-hidden mb-4 h-full bg-stone-100">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Small round bud vase with a narrow opening featuring a deep sienna dip-glaze effect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVmLvEGlTrUr_I5FSSfwHZjAm6gFIiKkJtfVeCdSeSLsu9rfs7JpEip6oXaRFmv7nAcTl4Ql7bge3dfolvsaamSeskVIF-bXij01pdyiTCoMz__wgD_ZykKt7beZV_LB7gIg0sE--JzB_PQshK4Fn5xRiehOlhfTBoeWxPigBooMaEvAiUovUvujhz7DrL7phG7YyQsCM3Ya1MmHOrZqLPJmVkUZoP5hs6G_-cnDwp69S0A5HOVtleS7RMdqP_nh4RoAKpHmkT0Mo"/>
+</div>
+<div class="px-2">
+<h3 class="font-headline text-2xl text-stone-800 mb-1">Sienna Dip Vase</h3>
+<p class="text-stone-500 font-light text-sm mb-3">Miniature accent piece</p>
+<div class="flex justify-between items-center">
+<span class="text-terracotta font-semibold text-lg">$55.00</span>
+<button class="bg-moss text-white px-4 py-2 text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-terracotta/10">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-[#C4622D] text-[#FAF7F2] shadow-2xl">
+<div class="max-w-7xl mx-auto px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+<div class="space-y-8">
+<div class="text-2xl font-bold font-headline tracking-widest uppercase">Terra</div>
+<p class="font-light tracking-wider max-w-sm opacity-80 font-body">Handcrafted with intention, each piece tells a story of earth, fire, and the steady hand of the maker.</p>
+<div class="flex gap-6">
+<a class="text-[#FAF7F2]/80 hover:text-white transition-colors uppercase tracking-widest text-xs font-medium" href="#">Instagram</a>
+<a class="text-[#FAF7F2]/80 hover:text-white transition-colors uppercase tracking-widest text-xs font-medium" href="#">Pinterest</a>
+<a class="text-[#FAF7F2]/80 hover:text-white transition-colors uppercase tracking-widest text-xs font-medium" href="#">Newsletter</a>
+<a class="text-[#FAF7F2]/80 hover:text-white transition-colors uppercase tracking-widest text-xs font-medium" href="#">Shipping &amp; Returns</a>
+</div>
+<div class="text-sm font-light opacity-60">© 2024 Terra Ceramics. Handcrafted with intention.</div>
+</div>
+<div class="bg-white/5 p-8 rounded-lg border border-white/10 backdrop-blur-sm">
+<h4 class="font-headline text-3xl mb-4 tracking-wide">Join the kiln list</h4>
+<p class="text-sm font-light mb-6 opacity-80 leading-relaxed">Be the first to know about new collection drops, studio updates, and exclusive workshops.</p>
+<form class="flex flex-col sm:flex-row gap-4">
+<input class="bg-transparent border border-[#FAF7F2]/30 rounded-none px-4 py-3 flex-grow text-[#FAF7F2] placeholder-[#FAF7F2]/40 focus:ring-1 focus:ring-white outline-none" placeholder="Your email address" type="email"/>
+<button class="bg-[#FAF7F2] text-[#C4622D] px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white transition-all active:scale-95">Subscribe</button>
+</form>
+</div>
+</div>
+</footer>
+</body></html>

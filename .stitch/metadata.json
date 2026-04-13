@@ -1,0 +1,53 @@
+{
+  "name": "projects/4808370907515980529",
+  "projectId": "4808370907515980529",
+  "title": "Terra Ceramics",
+  "visibility": "PRIVATE",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "headlineFont": "EB_GARAMOND",
+    "bodyFont": "MANROPE",
+    "roundness": "ROUND_FOUR",
+    "customColor": "#C4622D"
+  },
+  "screens": {
+    "about": {
+      "id": "15c5ae1893684228a03c27ae3d940559",
+      "sourceScreen": "projects/4808370907515980529/screens/15c5ae1893684228a03c27ae3d940559",
+      "width": 2560,
+      "height": 7994
+    },
+    "shop": {
+      "id": "0d5df45e2bdb47e280dc66d52c5f0f91",
+      "sourceScreen": "projects/4808370907515980529/screens/0d5df45e2bdb47e280dc66d52c5f0f91",
+      "width": 2560,
+      "height": 11302
+    },
+    "index": {
+      "id": "0a6e66dffdcf42aa98908a1cec324d53",
+      "sourceScreen": "projects/4808370907515980529/screens/0a6e66dffdcf42aa98908a1cec324d53",
+      "width": 2560,
+      "height": 4728
+    },
+    "hero": {
+      "id": "0add6859c27b47e8855b4202cd273e16",
+      "sourceScreen": "projects/4808370907515980529/screens/0add6859c27b47e8855b4202cd273e16"
+    },
+    "product-detail": {
+      "id": "405eca5f6a1847209d975414e28ff78b",
+      "sourceScreen": "projects/4808370907515980529/screens/405eca5f6a1847209d975414e28ff78b"
+    },
+    "product": {
+      "id": "4f38495fc29d4b59994c239e01c3161b",
+      "sourceScreen": "projects/4808370907515980529/screens/4f38495fc29d4b59994c239e01c3161b",
+      "width": 2560,
+      "height": 5086
+    }
+  },
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}

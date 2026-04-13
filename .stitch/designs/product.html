@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#dcc1b5",
+                      "surface-container-highest": "#e5e2dd",
+                      "on-primary-container": "#fffbff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffdcc6",
+                      "surface-variant": "#e5e2dd",
+                      "surface-container-high": "#ebe8e3",
+                      "surface-tint": "#9c440f",
+                      "primary-fixed": "#ffdbcc",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#301400",
+                      "inverse-primary": "#ffb693",
+                      "on-primary-fixed": "#351000",
+                      "on-secondary-container": "#794925",
+                      "tertiary-fixed": "#b0efde",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#fcf9f4",
+                      "outline": "#897268",
+                      "secondary-fixed-dim": "#fbb88b",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#56433a",
+                      "surface-container": "#f0ede9",
+                      "inverse-on-surface": "#f3f0eb",
+                      "surface-container-low": "#f6f3ee",
+                      "primary-fixed-dim": "#ffb693",
+                      "on-surface": "#1c1c19",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#7a3000",
+                      "primary": "#99420d",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#b95925",
+                      "surface": "#fcf9f4",
+                      "inverse-surface": "#31302d",
+                      "tertiary-fixed-dim": "#95d3c3",
+                      "tertiary": "#276659",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#095044",
+                      "surface-bright": "#fcf9f4",
+                      "on-background": "#1c1c19",
+                      "on-tertiary-fixed": "#00201a",
+                      "tertiary-container": "#427f71",
+                      "on-tertiary-container": "#f4fffa",
+                      "secondary-container": "#febb8e",
+                      "surface-dim": "#dcdad5",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#693c19",
+                      "secondary": "#85532e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Newsreader", "serif"],
+                      "body": ["Manrope", "sans-serif"],
+                      "label": ["Manrope", "sans-serif"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FAF7F2;
+        }
+        .text-on-surface { color: #1c1c19; }
+    </style>
+</head>
+<body class="font-body antialiased text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#FAF7F2]/90 dark:bg-stone-900/90 backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto w-full">
+<div class="flex-1 flex gap-8">
+<a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-[#C4622D] font-bold border-b border-[#C4622D] pb-1" href="#">Shop</a>
+<a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors" href="#">Artists</a>
+<a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors" href="#">Story</a>
+<a class="font-['EB_Garamond'] uppercase tracking-[0.1em] text-sm antialiased text-stone-800 dark:text-stone-200 hover:text-[#C4622D] transition-colors" href="#">Workshop</a>
+</div>
+<div class="flex-1 flex justify-center">
+<span class="text-2xl font-['EB_Garamond'] tracking-[0.2em] text-[#C4622D] dark:text-[#C4622D]">TERRA</span>
+</div>
+<div class="flex-1 flex justify-end gap-6 items-center">
+<button class="hover:opacity-70 transition-opacity duration-300 active:scale-95 transition-transform text-[#C4622D]">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-screen-2xl mx-auto px-8">
+<!-- Header Section -->
+<header class="pt-40 pb-20">
+<h1 class="font-headline text-6xl md:text-7xl lg:text-8xl tracking-widest text-on-surface uppercase mb-6">THE COLLECTION</h1>
+<p class="font-body text-lg text-on-surface-variant max-w-xl leading-[1.8]">
+                Handmade in Edinburgh. Every piece unique. Each object carries the story of the earth it was forged from and the hands that shaped it.
+            </p>
+<div class="w-24 h-1 bg-primary mt-8"></div>
+</header>
+<!-- Category Filter Bar -->
+<section class="mb-24 flex flex-wrap gap-3">
+<button class="rounded-full px-8 py-2 bg-primary text-on-primary font-label text-sm tracking-wider transition-all duration-300 shadow-md">ALL</button>
+<button class="rounded-full px-8 py-2 bg-surface-container-high text-on-surface-variant font-label text-sm tracking-wider hover:bg-secondary hover:text-on-secondary transition-all duration-300">BOWLS</button>
+<button class="rounded-full px-8 py-2 bg-surface-container-high text-on-surface-variant font-label text-sm tracking-wider hover:bg-secondary hover:text-on-secondary transition-all duration-300">MUGS</button>
+<button class="rounded-full px-8 py-2 bg-surface-container-high text-on-surface-variant font-label text-sm tracking-wider hover:bg-secondary hover:text-on-secondary transition-all duration-300">VASES</button>
+<button class="rounded-full px-8 py-2 bg-surface-container-high text-on-surface-variant font-label text-sm tracking-wider hover:bg-secondary hover:text-on-secondary transition-all duration-300">PLATES</button>
+</section>
+<!-- Product Grid: Asymmetric/Staggered -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-32 pb-32">
+<!-- Card 1 -->
+<div class="group relative bg-surface flex flex-col transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of a large ceramic ochre serving bowl with organic textured rim on a rustic stone pedestal with warm morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzl_g0tTtgc0EFiYE9kn7u1nZmrqubzvGQhdC1vtLjHURCjn-ZnNuySoPFPc9pHKRcfn6iD0G1mMJ_5YsVcLmpYMRn-VwZTDvLG97JhJ90ZJLl7MbBivwXQBDCKoTaKv_RAYdExYIFujbFKa2w7Uwxi23VAuoIFh0Zf-l0FYqReWHFXH9ABcgCn_bFbpH7zlmhlS-8zoAZCIm9jo1lAs157d8l3lgIvhp7US4LelQi0qpbcoDSk9Rulw8hrJFf9FB_7u6jyIuK5K8"/>
+<span class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-container px-3 py-1 font-label text-[10px] tracking-widest uppercase rounded-none">One of a Kind</span>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Ochre Serving Bowl</h3>
+<p class="font-body text-lg text-primary mb-6">$145</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+<!-- Card 2 (Staggered offset) -->
+<div class="group relative bg-surface flex flex-col lg:mt-24 transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Minimalist ash grey glazed ceramic mug with a wide handle sitting on a rough wooden tabletop with soft atmospheric shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDiUHkzSTHe2n5I4ZuIlLnGsgtoB2jxcLYH4MhYL_CWvQP2RoAh9Fb_LhLfYu0JyECeBIlXNiMYqR8R0ezvRuJqrgiNTFc4LGn04GPgUIJsnuiGqfOAL5vT8zv6zjg253lkkVLdhOihKpWR_TPJeG-6s2ISWJ_urLGneSDoKtTmaDJHHozD74UlFI87a6Vg0hqHI_DvyedR5IVZrSogelKQXOavUpHCeKOgMGxILdXVy8j-R0h5Zp0vE2wZ9miJX1ar4J6tuWxwt0"/>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Ash Glaze Mug</h3>
+<p class="font-body text-lg text-primary mb-6">$68</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface flex flex-col transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Elegant slip-cast bud vase in a soft cream finish containing a single dried flower stem against a beige plaster wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARPfxfQFIEItUOPnrKjKmhLknMnB4VHSkso-VQqzHkVT43IqEtv4fkOsp5pxkSuc7N7PX7Mrz4s0YPwAfhn3p6HicDJ4tiLy9oaFkUWaip_UXMbrR-bMyEW74xDCI16TUxELTIysnEwkss-g8avq8sI33frxfOj8kBZloHXyjqr67veBA0faTs9JDOFrHsksHYOiF6_cWND-a5irCZ3LhYwj6BTcLfrAQdMOHaMW8q9vpBz7aq2kl_HHayhrpMhwzXdfExfRfw-yM"/>
+<span class="absolute top-4 left-4 bg-tertiary text-on-tertiary px-3 py-1 font-label text-[10px] tracking-widest uppercase rounded-none">New</span>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Slip-Cast Bud Vase</h3>
+<p class="font-body text-lg text-primary mb-6">$95</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-surface flex flex-col transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Two matching small ceramic rice bowls with a subtle speckled glaze stacked on a linen napkin in a minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUcszV66WpxLI-jNRJ5bZjzVaDEdNdO40-O1xCp_FII-cBAbDdsunzYeuit2YpXA_xgzLZYRpXSQVX2D_vQCJXGfrJoY9jwFSElG5pam9k8BwBnajWmWj4LyOVdBB5fof22I6TBnHsOZPitfE1xOvE95gigw2_632IJndCLFVeu2ixYMBmBqZmIk0qDI-0lxkZMi9qq_DxWgRWGdmFG-YqMMI1_f-_QzZ6SMqI74LEYtmHzJBKUIBD2Vph2gsJclq3f2jzAkiREic"/>
+<span class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-container px-3 py-1 font-label text-[10px] tracking-widest uppercase rounded-none">Set of 2</span>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Rice Bowl Set</h3>
+<p class="font-body text-lg text-primary mb-6">$120</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+<!-- Card 5 (Staggered offset) -->
+<div class="group relative bg-surface flex flex-col lg:mt-24 transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Wide ceramic dinner plate with an uneven artisan edge and a dark charcoal glaze finish on a neutral surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2WR5eUlKFglcHl-kiFEq8iuPnUwxzmgNGmqssqYOvmiyTPdNPi1WdoQGXO9HdT2fL0sEqtxISLgNrRwTYYlE0kDb7YTC2krcxvYjXJT5p_lJ3jee4zyAqE3XReEcu-sfkm7gHib7mENybF0hTOU0sJxPtBLwYQ6ZPaGqdET88FZA1N3apPs1QNhb27RN7-hR2QVVDkNfr6V7LgciTHU7nZk8iV0g5kjvpMkzMPF0fX5jsSbWGmY5L3TNnl0h1HagywtZdGhUIsc8"/>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Dinner Plate</h3>
+<p class="font-body text-lg text-primary mb-6">$85</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative bg-surface flex flex-col transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
+<div class="aspect-[3/4] relative overflow-hidden shadow-[12px_12px_0px_0px_rgba(196,98,45,0.12)]">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Large architectural ceramic tall vase with a brutalist texture and earth-toned glaze, standing alone as a statement sculpture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoY28w3J0_oWm_MEgioHv3xqLnn_BjznF2aBkA-pmVftIhYtjfjjx1F94StgjNkbbYpSntHNCyo2Amx1pF6js7lX_1tKK9TCY_1SJCF1lMeD4ghsiU5UDi_7SonQKJvEtooF_AZ5RqAbeFmbHX_QAjnt40AncUoHdNmmn76nHM2AEthC-0gLnarpqzfsK0R3Cd4-SFj5R7DkL2dcQZ9CLPJxqdn0PjrJzZrqELGgfulcMIoEdL_ie7z6eO6OpaLALTTtBLcUPJc1Q"/>
+<span class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 font-label text-[10px] tracking-widest uppercase rounded-none">Statement Piece</span>
+</div>
+<div class="mt-8">
+<h3 class="font-headline text-2xl uppercase tracking-widest mb-2">Tall Studio Vase</h3>
+<p class="font-body text-lg text-primary mb-6">$210</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-label text-sm tracking-widest rounded-none hover:shadow-[4px_4px_0px_0px_rgba(153,66,13,1)] transition-all">ADD TO CART</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#C4622D]/15 bg-[#FAF7F2] dark:bg-stone-950">
+<div class="flex flex-row justify-between items-center px-8 py-12 max-w-screen-2xl mx-auto">
+<div class="flex flex-col gap-2">
+<span class="font-['EB_Garamond'] tracking-widest text-lg text-stone-800 dark:text-stone-100">TERRA</span>
+<p class="font-['Manrope'] text-xs leading-[1.8] antialiased text-stone-600 dark:text-stone-400">© 2026 Terra Ceramics</p>
+</div>
+<div class="flex gap-10">
+<a class="font-['Manrope'] text-xs leading-[1.8] antialiased text-stone-600 dark:text-stone-400 hover:text-[#2D6B5E] dark:hover:text-[#2D6B5E] transition-colors" href="#">Shop</a>
+<a class="font-['Manrope'] text-xs leading-[1.8] antialiased text-stone-600 dark:text-stone-400 hover:text-[#2D6B5E] dark:hover:text-[#2D6B5E] transition-colors" href="#">About</a>
+<a class="font-['Manrope'] text-xs leading-[1.8] antialiased text-stone-600 dark:text-stone-400 hover:text-[#2D6B5E] dark:hover:text-[#2D6B5E] transition-colors" href="#">Contact</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-stone-400" data-icon="facebook">social_leaderboard</span>
+<span class="material-symbols-outlined text-stone-400" data-icon="instagram">retweet</span>
+</div>
+</div>
+</footer>
+</body></html>
