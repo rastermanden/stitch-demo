@@ -81,6 +81,46 @@ Terra Ceramics is a personal small-batch ceramics shop — a curated, self-run s
 
 ---
 
+## 🌿 Git Worktree Policy
+
+All new feature work **must** be developed in a dedicated git worktree using the `worktrunk` skill (if present in the environment).
+
+### Workflow
+
+1. **Before starting any new feature**, check whether the `worktrunk` skill is available.
+2. If available, use `wt switch --create <branch-name>` to create a new worktree for the feature.
+3. Do all development, commits, and testing inside that worktree.
+4. When the feature is ready, merge back using `wt merge`.
+
+### Branch Naming Convention
+
+| Feature Type | Branch Name Pattern |
+|---|---|
+| New screen / page | `feat/screen-<name>` |
+| Component work | `feat/component-<name>` |
+| Bug fix | `fix/<description>` |
+| Design system update | `design/<description>` |
+
+### Example
+
+```bash
+# Start a new worktree for the product detail page
+wt switch --create feat/screen-product-detail
+
+# ... do your work ...
+
+# Merge when done
+wt merge
+```
+
+### Notes
+
+- Never commit feature work directly to `main`/`master`.
+- Keep worktrees focused — one feature per worktree.
+- The `worktrunk` skill (`skills/worktrunk`) provides full documentation on hook setup, LLM commit generation, and advanced patterns.
+
+---
+
 ## 🔄 Agent Handoff Protocol
 
 ```

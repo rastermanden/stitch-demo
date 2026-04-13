@@ -1,248 +1,241 @@
 <template>
-  <!-- TopNavBar -->
-  <nav class="fixed top-0 w-full z-50 bg-[#FAF7F2]/80 backdrop-blur-md dark:bg-stone-900/80 border-b border-[#C4622D]/10 flex justify-between items-center px-8 py-4">
-    <div class="flex items-center gap-12">
-      <RouterLink to="/" class="text-xl font-bold tracking-[0.2em] text-[#C4622D] dark:text-[#C4622D] font-headline">TERRA</RouterLink>
-      <div class="hidden md:flex gap-8">
-        <RouterLink
-          to="/shop"
-          class="text-[#276659] dark:text-[#427f71] font-medium font-body tracking-widest uppercase text-xs hover:text-[#C4622D] transition-colors duration-300"
-        >SHOP</RouterLink>
-        <RouterLink
-          to="/about"
-          class="text-[#1c1c19] dark:text-[#fcf9f4] font-body tracking-widest uppercase text-xs hover:text-[#C4622D] transition-colors duration-300"
-        >ABOUT</RouterLink>
-        <a
-          class="text-[#1c1c19] dark:text-[#fcf9f4] font-body tracking-widest uppercase text-xs hover:text-[#C4622D] transition-colors duration-300"
-          href="#"
-        >JOURNAL</a>
+  <AppNav />
+
+  <main class="pt-[65px]">
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 1. Hero Section                             -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background image -->
+      <img
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmWRHdvPPvLEpLhGNqHlQ-FDMQ5U50LE-7bsD0t6GqXxiE3N4nRYoMnNGxzqR1VYmb8e5FHi8tCZJqM_hOz7_TBqHTJBQG_sULBRMzQjMqCBYhw7JvPPMpJYz5MuPEi2pRFHjWPgzZP4XHGIkqfFXpqiExjXFGXW7uRSJa8TP97i_ZVG8i3sLz_G_Kp2QmLq0FaF_Q2GeSBkr7u_iEkYFUHgzZJoTAbPqMDmzMwEcG3v3wMfAkc1PKXM"
+        alt="Terra at the wheel"
+        class="absolute inset-0 w-full h-full object-cover bg-stone-100"
+      />
+      <!-- Dark overlay -->
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <!-- Centered text -->
+      <div class="relative z-10 text-center px-8">
+        <p class="font-body text-sm text-sand tracking-widest uppercase mb-6">
+          The Artist Behind the Clay
+        </p>
+        <h1 class="font-headline text-8xl text-white leading-none mb-6">
+          I Am Terra
+        </h1>
+        <p class="font-body text-xl text-sand/80">
+          Two decades of intention, one bowl at a time.
+        </p>
       </div>
-    </div>
-    <div class="flex items-center gap-6">
-      <button class="scale-95 active:opacity-80 transition-transform text-[#1c1c19] dark:text-[#fcf9f4]">
-        <span class="material-symbols-outlined">search</span>
-      </button>
-      <RouterLink to="/cart" class="relative scale-95 active:opacity-80 transition-transform text-[#1c1c19] dark:text-[#fcf9f4]">
-        <span class="material-symbols-outlined">shopping_bag</span>
-        <span
-          v-if="cartStore.itemCount > 0"
-          class="absolute -top-2 -right-2 bg-[#C4622D] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full"
-        >{{ cartStore.itemCount }}</span>
-      </RouterLink>
-      <!-- Mobile menu toggle -->
-      <button
-        class="md:hidden text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-80 transition-opacity material-symbols-outlined"
-        @click="mobileMenuOpen = !mobileMenuOpen"
-      >{{ mobileMenuOpen ? 'close' : 'menu' }}</button>
-    </div>
-  </nav>
+    </section>
 
-  <!-- Mobile menu -->
-  <div
-    v-if="mobileMenuOpen"
-    class="fixed top-[65px] left-0 w-full z-40 md:hidden bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#C4622D]/10 px-8 py-6 flex flex-col gap-6"
-  >
-    <RouterLink to="/shop" class="text-[#276659] font-medium tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">Shop</RouterLink>
-    <RouterLink to="/about" class="text-[#C4622D] font-semibold tracking-widest uppercase text-sm" @click="mobileMenuOpen = false">About</RouterLink>
-    <a class="text-[#1c1c19] hover:text-[#C4622D] transition-colors tracking-widest uppercase text-sm" href="#">Journal</a>
-  </div>
-
-  <main>
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center overflow-hidden pt-20">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#C4622D] to-[#E8A87C]"></div>
-      <div class="absolute inset-0 grain-overlay"></div>
-      <div class="container mx-auto px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
-        <div class="w-full md:w-1/2 text-white">
-          <span class="inline-block font-body text-xs mb-6 tracking-widest uppercase bg-white/10 px-4 py-1 backdrop-blur-sm border border-white/20">New Spring Collection</span>
-          <h1 class="text-6xl md:text-8xl font-headline leading-none mb-8 whitespace-pre-line">Handcrafted.
-Fired.
-Yours.</h1>
-          <p class="text-xl font-body font-light tracking-wide mb-12 max-w-md text-white/90">Curated stoneware for the modern home, shaped by hand in the heart of Edinburgh.</p>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <RouterLink
-              to="/shop"
-              class="bg-[#2D6B5E] text-white px-10 py-5 rounded-none font-body uppercase tracking-widest text-sm hover:bg-[#276659] transition-all transform active:scale-95 text-center"
-            >Shop Collection</RouterLink>
-            <button class="border-2 border-white text-white px-10 py-5 rounded-none font-body uppercase tracking-widest text-sm hover:bg-white hover:text-[#C4622D] transition-all transform active:scale-95">Our Story</button>
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 2. Stats Row                                -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="bg-terracotta py-12">
+      <div class="max-w-5xl mx-auto px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20">
+          <!-- 20 Years -->
+          <div class="flex flex-col items-center justify-center py-8 md:py-0 text-center px-8">
+            <span class="font-headline text-5xl text-white leading-none mb-2">20</span>
+            <span class="font-body text-sm text-sand/80 tracking-widest uppercase">Years at the Wheel</span>
           </div>
-        </div>
-        <div class="w-full md:w-1/2 relative flex justify-center">
-          <!-- Geometric Moss Accent -->
-          <div class="absolute -z-10 w-64 h-64 bg-[#276659]/20 top-1/2 left-1/2 -translate-x-1/3 -translate-y-1/2"></div>
-          <div class="relative">
-            <img
-              alt="Artisan ceramic vessel"
-              class="w-80 md:w-[450px] object-cover custom-terracotta-shadow grayscale-[0.2] contrast-[1.1]"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeAR8CJ4plK7fVAtQmgpPW7B3PttdIJu-5zYz72PBG_WJCGLsvoa1OFJFmHowpFponxz1AnJhzp4OVq_IGWoY7CWx4_drKemleZSU9cgxTZoSVMvmrNE3MUDjvMbtXE7D9LkNtpF_RWi7B10ce6VrtJ71ipyUG5lJON-zGkXjO3d-5-VeYVcMgSIi40NLykhEY6TWBqgg9ctyM1WQ_Zg0G6zZwFFSbf3VqRX7iROdkE1iCzMUjC0UAwJVZFAkmDR5VnWcHMVFHK6I"
-            />
+          <!-- 500+ -->
+          <div class="flex flex-col items-center justify-center py-8 md:py-0 text-center px-8">
+            <span class="font-headline text-5xl text-white leading-none mb-2">500+</span>
+            <span class="font-body text-sm text-sand/80 tracking-widest uppercase">Unique Pieces</span>
+          </div>
+          <!-- 1 -->
+          <div class="flex flex-col items-center justify-center py-8 md:py-0 text-center px-8">
+            <span class="font-headline text-5xl text-white leading-none mb-2">1</span>
+            <span class="font-body text-sm text-sand/80 tracking-widest uppercase">Studio. No Factory.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Products -->
-    <section class="py-32 px-8 bg-[#fcf9f4]">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-24">
-          <h2 class="text-4xl md:text-5xl font-headline tracking-[0.2em] text-[#1c1c19] uppercase mb-4">CURATED ESSENTIALS</h2>
-          <div class="w-24 h-px bg-[#9c440f]/30"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-          <!-- Product 1 -->
-          <div class="group flex flex-col">
-            <div class="h-[500px] overflow-hidden bg-[#f0ede9] mb-6 relative">
-              <img
-                alt="Ochre Serving Bowl"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZbdxHISYIG-NQr8Yb41tK_BvDNPZk76aUQYVOdoKn6-30T8OdCm6lfVSL-GemJL1XJpnQZsaNHPCZEGeia22O1aj5aT3mLD4Hw-Kjiok6eNy0to1vF08D3FyndYMUlpK8ToszkcrBxvq7YdAq2jV2QnmVfVARtZaQvhHIdygwyPAwh8vQYXabmUhmOk2Xlz2WuqRzyQtJPtfeMIfcpEg1rgkNmkkEOt2wIq9DsFzyxsfdwo4ngcbsu4agR54_z0wJK1_203HQY8I"
-              />
-              <button class="absolute bottom-0 left-0 w-full bg-[#276659] py-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body tracking-widest uppercase text-xs">Add to Cart</button>
-            </div>
-            <h3 class="text-2xl font-headline mb-2">Ochre Serving Bowl</h3>
-            <p class="font-body text-[#9c440f] text-lg">$145</p>
-          </div>
-          <!-- Product 2 -->
-          <div class="group flex flex-col md:mt-16">
-            <div class="h-[500px] overflow-hidden bg-[#f0ede9] mb-6 relative">
-              <img
-                alt="Ash Glaze Mug"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrWtC7TKi1qHI0kHlUxCDuFlxVfakjNTWtIa1Hs4PhtYXemAmgidZZvt12y4ap8gjV-ROAhYwQKQTOXyI3teMrini2AhAeq47ZNgmw-0ydA1DX3bStIaZSpC77tyTZ-Lnml_UlUgEse5FuPy7d2OrGcyvsx_GKnNuB8E5toeiyWD20wywYyTwybp0Y-zyDKUfpadE0BIhoUVHIJLaf1G80Q7g22AIqzF1zSwJExdlcT464f7lG7bJuMRuDN7TPV2X7RCAeTQ19DqA"
-              />
-              <button class="absolute bottom-0 left-0 w-full bg-[#276659] py-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body tracking-widest uppercase text-xs">Add to Cart</button>
-            </div>
-            <h3 class="text-2xl font-headline mb-2">Ash Glaze Mug</h3>
-            <p class="font-body text-[#9c440f] text-lg">$68</p>
-          </div>
-          <!-- Product 3 -->
-          <div class="group flex flex-col md:mt-8">
-            <div class="h-[500px] overflow-hidden bg-[#f0ede9] mb-6 relative">
-              <img
-                alt="Slip-Cast Bud Vase"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZzKXkxRjy99cYW6GlinCKJhl8F0rBwdg9mRgXCmMkqIusL4AdhFAajfiD3iQzjZKjx0Kuz68M7R1Irta1l4d3Q09Mv7B12XO7afY_IN8pJsZJuhSUQgq70maqGnYdYK7-n8Zr2u_hAIIIuXPY133rVMiXm0Fn3WJItcrwtOodv8rpuKamaK7eQPKBLCc-yGrHEpv-JrUJtNUXIf6_KuJSU5IwOWeha-vbI_3qBiH4eI2Dev3PzTQ5wprOxuzOTCgv9KkgP5EWOd8"
-              />
-              <button class="absolute bottom-0 left-0 w-full bg-[#276659] py-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body tracking-widest uppercase text-xs">Add to Cart</button>
-            </div>
-            <h3 class="text-2xl font-headline mb-2">Slip-Cast Bud Vase</h3>
-            <p class="font-body text-[#9c440f] text-lg">$95</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Brand Story Strip -->
-    <section class="py-32 bg-[#FAF7F2]">
-      <div class="max-w-4xl mx-auto px-8 text-center">
-        <div class="w-16 h-px bg-[#C4622D]/20 mx-auto mb-16"></div>
-        <blockquote class="text-3xl md:text-4xl font-headline italic leading-relaxed text-[#56433a] mb-20">
-          "Every piece begins as a lump of clay and ends as something that holds your morning coffee, your dried flowers, your everyday rituals."
-        </blockquote>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-[#C4622D]/10 pt-16">
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[#C4622D] mb-4 text-3xl">blur_on</span>
-            <h4 class="font-body uppercase tracking-widest text-xs font-semibold mb-2">Wheel Thrown</h4>
-            <p class="text-sm font-body text-[#56433a]/70">Each vessel is uniquely shaped by hand on the wheel.</p>
-          </div>
-          <div class="flex flex-col items-center border-x border-[#C4622D]/10 px-8">
-            <span class="material-symbols-outlined text-[#C4622D] mb-4 text-3xl">local_fire_department</span>
-            <h4 class="font-body uppercase tracking-widest text-xs font-semibold mb-2">Single Kiln</h4>
-            <p class="text-sm font-body text-[#56433a]/70">Fired in small batches for exceptional durability.</p>
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[#C4622D] mb-4 text-3xl">location_on</span>
-            <h4 class="font-body uppercase tracking-widest text-xs font-semibold mb-2">Edinburgh Studio</h4>
-            <p class="text-sm font-body text-[#56433a]/70">Crafted and shipped from our coastal Scottish atelier.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The Curator's Note -->
-    <section class="py-32 px-8 bg-[#f6f3ee]">
-      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16">
-        <div class="w-full md:w-1/2">
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 3. Story Section                            -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="py-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <!-- Left: portrait with offset background -->
+        <div class="relative">
+          <!-- Offset sand square behind image -->
+          <div class="absolute -z-10 top-8 -left-8 w-full h-full bg-sand/20"></div>
           <img
-            alt="Artist working with clay"
-            class="w-full h-[600px] object-cover grayscale"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuConX6SIM0i-LTIq45_FKKxETU9NOm2pjYSOsR3hDTYcUPI7kOquUOh2QYtxiT3hCp1NmCGu_jcxXNwUFtbqGRTc5TTA569JjmoaHoCyjb6MZdla687tvGB0XebsICEyIy14m4SjhjldFG8S7j48eo0GgPnA7joZJhJQ0FFvkHTlKglYoD3DAM7muBKSDRzs-_D4413x47jbyOUjThbS9WJA1iJ8_VBGVYDVSCdvEZhBNJ1b7z1eDQeKoPE5kUddQuhPw7h83oGcxo"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV7c38-6mT1GCiF5pBjlHX_YBXGSi9w6E67jlFZjHTl0LBhOIH0HLHw8w0z0T5ypivB7l1rMXi0y4FJiVHbTh6x8YHW4VWs7u7k6X8TqfD1dU4FiwOHoqJsqPZ8NuLq2q-gDIUfxmRg_cEFrF2lJ-lhYZCB38VWQbkWNJT0e0EhMTf9AqkRDCM_7YrG-FiyIufrfO_rQ0j2VNhFuBTAl_LoVRqbEG3lNvvpf1CtDPYHbB6a6OZiEO9U"
+            alt="Terra — portrait"
+            class="w-full aspect-square object-cover bg-stone-100 border-4 border-terracotta"
           />
         </div>
-        <div class="w-full md:w-1/2 bg-[#f6f3ee] pl-10 border-l-4 border-[#fd8e55]">
-          <h5 class="font-body uppercase tracking-[0.3em] text-[#fd8e55] mb-6 text-sm">The Curator's Note</h5>
-          <p class="text-2xl font-headline italic text-[#1c1c19] leading-loose">
-            We believe that the objects you surround yourself with should have a soul. Our glazes are mixed from minerals sourced locally, ensuring that the colors of the Scottish landscape are reflected in every pour.
+
+        <!-- Right: story text -->
+        <div>
+          <p class="font-body text-sm text-terracotta tracking-widest uppercase mb-4">My Story</p>
+          <h2 class="font-headline text-5xl text-stone-800 mb-6 leading-tight">
+            Where Clay Meets Intention
+          </h2>
+          <p class="font-body text-stone-600 leading-relaxed mb-4">
+            I started throwing pots in my mother's backyard when I was nineteen. There was no plan — just clay, water, and an insistence on making something that felt real. Over twenty years later, that same insistence drives every piece I make.
           </p>
+          <p class="font-body text-stone-600 leading-relaxed mb-4">
+            My studio is a converted garage in the hill country of Texas. No team, no factory floor — just me, a wheel I've had for fifteen years, and kilns that have fired thousands of pieces. Every bowl, vase, and mug leaves with the fingerprints of that process.
+          </p>
+          <p class="font-body text-stone-600 leading-relaxed mb-8">
+            I sell because I believe functional art should live in homes, not galleries. I want my work on your table, holding your morning coffee, carrying the weight of an ordinary Tuesday.
+          </p>
+          <blockquote class="border-l-4 border-terracotta pl-6 font-headline text-2xl text-terracotta italic">
+            Every bowl holds the memory of my hands.
+          </blockquote>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="bg-[#FAF7F2] dark:bg-stone-900 border-t border-[#C4622D]/20">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-12 py-12 w-full max-w-7xl mx-auto">
-      <div class="flex flex-col gap-4">
-        <RouterLink to="/" class="text-lg font-bold tracking-widest text-[#C4622D] font-headline">TERRA</RouterLink>
-        <p class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4]">Handmade in Edinburgh</p>
-        <div class="mt-4">
-          <p class="font-body tracking-widest uppercase text-xs mb-4">Newsletter</p>
-          <div class="flex border-b border-[#C4622D]/30 pb-2">
-            <input
-              class="bg-transparent border-none focus:ring-0 w-full text-xs font-body tracking-widest placeholder:text-[#1c1c19]/30 outline-none"
-              placeholder="YOUR EMAIL"
-              type="email"
-            />
-            <button class="hover:text-[#E8A87C] transition-colors">
-              <span class="material-symbols-outlined text-sm">arrow_forward</span>
-            </button>
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 4. Process Section                          -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="bg-stone-50 py-24">
+      <div class="max-w-6xl mx-auto px-8">
+        <!-- Section header -->
+        <div class="mb-16 text-center">
+          <p class="font-body text-sm text-terracotta tracking-widest uppercase mb-3">How It's Made</p>
+          <h2 class="font-headline text-4xl text-stone-800">The Process</h2>
+        </div>
+
+        <!-- 4-col step grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Step 1: Wedging -->
+          <div class="flex flex-col">
+            <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPHH30H6X-dNmH5Xa_mevEFPp5Yg6q6yidpGpHpX-V7MFFV-R4h_G3TJd_SiFcaqSNQv6FjHJiRB_mK2x6M4E6qVWmAJbfZQbqZ2kzBpRYpS9t48rdPgKQhlEgMFE6Z_cRBcY_LiA7F8-Gt0RMFMUiX8mkCwIu2R5OkmEKX5s0i_1vbFQ7mQpFBKNFR0xXm9N1lBcLRnxk3Hpv8Yx6q0a-VGtflnPzz7CY50pAMGDdJNPFJZLMYDZnY"
+                alt="Wedging clay"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="material-symbols-outlined text-terracotta text-2xl mb-2">auto_fix_normal</span>
+            <p class="font-headline text-lg text-terracotta mb-1">01</p>
+            <h3 class="font-body font-semibold text-stone-800 mb-1">Wedging</h3>
+            <p class="font-body text-stone-500 text-sm leading-relaxed">Kneading out air and aligning the clay's particles for consistency.</p>
+          </div>
+
+          <!-- Step 2: Throwing -->
+          <div class="flex flex-col">
+            <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk25DhwjXhzXMRNjFH5SYwOHanf3g3pVDQ5z8YNVD1GDPnJnQUeZXiCu3HJfj3lpOgM3HuCIc2k4IJgHD82mX5_D0WA3axs0RtZuKfJRVMqLSTDf3SJBtl_f0E0OHPXX_KXDRSwIbifTw0d5fLhFdmrXIYDNlUPNq7cG6WoDBBKbKqXHD4ZQEO_tq4DJO7UxfQTW7DjvW5LjDqQHMHGhJMnvEBdidT_yfk3Bx7OvIW-xRZrB4-0ZJKbk"
+                alt="Throwing on the wheel"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="material-symbols-outlined text-terracotta text-2xl mb-2">rotate_right</span>
+            <p class="font-headline text-lg text-terracotta mb-1">02</p>
+            <h3 class="font-body font-semibold text-stone-800 mb-1">Throwing</h3>
+            <p class="font-body text-stone-500 text-sm leading-relaxed">Shaping the form on the wheel — each piece unique, responsive to the hands.</p>
+          </div>
+
+          <!-- Step 3: Bisque Firing -->
+          <div class="flex flex-col">
+            <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGqQwq8oPBqfB9AKR_MLM-p37Sh_FKrwHmjJOFcMTqS6aK_HKkiOG3d_eT-9y07fP16pOHtaCHR6H7T7FLFcfxOGbifXDpQILKPFcvpKyHLp3jIQJyPd7hBqlQnApRNRz0JDyBaOXS1SZLHuRNGF4mQxSv6UrLMj3mZEpBcRGy9NlRVkWYMW0KarF6Kfnvpa9_Z-sXtVzxFpOfzuJDvgbhKRHG1x3FHRKyE2YMIZ7yMWXqnDU1Joxk4A"
+                alt="Bisque firing in kiln"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="material-symbols-outlined text-terracotta text-2xl mb-2">local_fire_department</span>
+            <p class="font-headline text-lg text-terracotta mb-1">03</p>
+            <h3 class="font-body font-semibold text-stone-800 mb-1">Bisque Firing</h3>
+            <p class="font-body text-stone-500 text-sm leading-relaxed">The first kiln firing hardens the clay and prepares the surface for glaze.</p>
+          </div>
+
+          <!-- Step 4: Glazing -->
+          <div class="flex flex-col">
+            <div class="aspect-square overflow-hidden mb-4 bg-stone-100">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbPjZoKYfAeFJEo5HN7k7f1F7RRXNivkEcKAA1GjqgjqH5wS0Kq94oMdOPbnIHDqE_9bPxTVwDuDgT_K-u0mJCb0JFP7HfPW-t-FQipnlqpobwrJXBCWHgpgtLe_Vc7zivw7kB78ZFoyvVFvnUcLcIU5tYFm9TQfkQDQVAqAaFIpMKEXXL6S3_IFmkB_jtlVjEIfnnNFHYJGrm8tKv2kGlbFa7_F73VN3bJjp_NfhCvxzrz7pSmLqPQ"
+                alt="Applying glaze"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="material-symbols-outlined text-terracotta text-2xl mb-2">palette</span>
+            <p class="font-headline text-lg text-terracotta mb-1">04</p>
+            <h3 class="font-body font-semibold text-stone-800 mb-1">Glazing</h3>
+            <p class="font-body text-stone-500 text-sm leading-relaxed">Hand-applied mineral glazes, fired to glass in the final kiln.</p>
           </div>
         </div>
       </div>
-      <div class="flex flex-col gap-4">
-        <h6 class="font-body tracking-widest uppercase text-xs text-[#276659]">Navigation</h6>
-        <div class="flex flex-col gap-2">
-          <RouterLink to="/shop" class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-70 transition-opacity">Collections</RouterLink>
-          <a class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-70 transition-opacity" href="#">Archive</a>
-          <a class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-70 transition-opacity" href="#">Stockists</a>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 5. Values Section                           -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="bg-sand/30 py-24">
+      <div class="max-w-6xl mx-auto px-8">
+        <!-- Section header -->
+        <div class="mb-16 text-center">
+          <p class="font-body text-sm text-terracotta tracking-widest uppercase mb-3">Principles</p>
+          <h2 class="font-headline text-4xl text-stone-800">What I Believe In</h2>
+        </div>
+
+        <!-- 3-col card grid with stagger -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          <!-- Small Batch -->
+          <div class="bg-parchment rounded border border-stone-200 p-8">
+            <span class="material-symbols-outlined text-terracotta text-4xl mb-4 block">deployed_code</span>
+            <h3 class="font-headline text-2xl text-stone-800 mb-3">Small Batch</h3>
+            <p class="font-body text-stone-600 text-sm leading-relaxed">
+              Every firing is limited in size. I'd rather make fewer pieces that carry weight than flood the market with forgettable objects.
+            </p>
+          </div>
+
+          <!-- Sustainable Materials — staggered up -->
+          <div class="bg-parchment rounded border border-stone-200 p-8 md:-translate-y-8">
+            <span class="material-symbols-outlined text-terracotta text-4xl mb-4 block">eco</span>
+            <h3 class="font-headline text-2xl text-stone-800 mb-3">Sustainable Materials</h3>
+            <p class="font-body text-stone-600 text-sm leading-relaxed">
+              I source local clays and mineral glazes wherever possible, minimizing the distance raw materials travel before they reach my wheel.
+            </p>
+          </div>
+
+          <!-- Unique Pieces Only -->
+          <div class="bg-parchment rounded border border-stone-200 p-8">
+            <span class="material-symbols-outlined text-terracotta text-4xl mb-4 block">fingerprint</span>
+            <h3 class="font-headline text-2xl text-stone-800 mb-3">Unique Pieces Only</h3>
+            <p class="font-body text-stone-600 text-sm leading-relaxed">
+              No two pieces are identical. When yours is gone from the shelf, it's gone — and something entirely different will take its place.
+            </p>
+          </div>
         </div>
       </div>
-      <div class="flex flex-col gap-4">
-        <h6 class="font-body tracking-widest uppercase text-xs text-[#276659]">Contact</h6>
-        <div class="flex flex-col gap-2">
-          <a class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-70 transition-opacity" href="#">Instagram</a>
-          <a class="font-body tracking-widest uppercase text-xs text-[#1c1c19] dark:text-[#fcf9f4] hover:opacity-70 transition-opacity" href="#">Studio Visits</a>
-        </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- 6. CTA Section                              -->
+    <!-- ─────────────────────────────────────────── -->
+    <section class="py-24 text-center bg-parchment">
+      <div class="max-w-3xl mx-auto px-8">
+        <h2 class="font-headline text-5xl text-stone-800 mb-4 leading-tight">
+          Bring the Soul of the Studio Into Your Home
+        </h2>
+        <p class="font-body text-stone-500 mb-8 text-lg">
+          Each piece ships directly from my studio, wrapped by hand.
+        </p>
+        <a
+          href="/shop"
+          class="inline-block bg-terracotta text-white px-10 py-4 font-body text-sm tracking-widest uppercase hover:bg-terracotta/90 transition-colors duration-300"
+        >Explore My Collection</a>
       </div>
-    </div>
-    <div class="border-t border-[#C4622D]/10 py-8 px-12 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto w-full">
-      <span class="font-body tracking-widest uppercase text-[10px] text-[#1c1c19]/50">© 2024 TERRA. Handmade in Edinburgh</span>
-      <div class="flex gap-8 mt-4 md:mt-0">
-        <a class="font-body tracking-widest uppercase text-[10px] text-[#1c1c19]/50 hover:opacity-70" href="#">Privacy</a>
-        <a class="font-body tracking-widest uppercase text-[10px] text-[#1c1c19]/50 hover:opacity-70" href="#">Terms</a>
-        <a class="font-body tracking-widest uppercase text-[10px] text-[#1c1c19]/50 hover:opacity-70" href="#">Shipping</a>
-      </div>
-    </div>
-  </footer>
+    </section>
+
+  </main>
+
+  <AppFooter />
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
-import { useCartStore } from '@/stores/cart'
-
-const cartStore = useCartStore()
-const mobileMenuOpen = ref(false)
+import AppNav from '@/components/AppNav.vue'
+import AppFooter from '@/components/AppFooter.vue'
 </script>
-
-<style scoped>
-.grain-overlay {
-  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCQk4MgtAPNAUM4ZJ-J0RuyyKwSDllWc1_K00Uvrdu1jDKzoEXz8bDfMrXr1HgoMc1bPf0sw1vFxW2Gs13rvS6m6SrzeZpmVzuMsDVRw_TUorFbOUfkmKAmHojJwpN3no7KOH6O6Ds5pXk9V5y5znEx5laQo3V1cOIkMsshjRcBh0dEdqBQT2SDqOEV3v8Y1MR3VPA729KFmcT_bJ6e9Em847HcYNMnMtuIdgfbMcbxO5waeZwlrT0ylaOv1XmHaWKR-YKSwCGcp2g);
-  opacity: 0.15;
-  pointer-events: none;
-}
-
-.custom-terracotta-shadow {
-  box-shadow: 20px 20px 60px rgba(196, 98, 45, 0.4);
-}
-</style>
