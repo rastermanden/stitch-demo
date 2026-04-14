@@ -20,10 +20,11 @@
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
           active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Story</RouterLink>
-        <a
-          href="#"
+        <RouterLink
+          to="/materials"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
-        >Workshop</a>
+          active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
+        >Materials</RouterLink>
       </div>
     </div>
 
@@ -70,7 +71,12 @@
       active-class="text-terracotta font-semibold"
       @click="mobileMenuOpen = false"
     >Story</RouterLink>
-    <a href="#" class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors">Workshop</a>
+    <RouterLink
+      to="/materials"
+      class="font-body text-sm uppercase tracking-widest text-stone-700 hover:text-terracotta transition-colors duration-300"
+      active-class="text-terracotta font-semibold"
+      @click="mobileMenuOpen = false"
+    >Materials</RouterLink>
   </div>
 </template>
 
