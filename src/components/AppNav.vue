@@ -21,10 +21,14 @@
           active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Story</RouterLink>
         <RouterLink
+          to="/workshop"
+        <RouterLink
           to="/materials"
           class="font-body text-sm text-stone-700 hover:text-terracotta transition-colors duration-300"
           active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
         >Materials</RouterLink>
+          active-class="text-terracotta border-b-2 border-terracotta pb-1 font-semibold"
+        >Workshop</RouterLink>
       </div>
     </div>
 
@@ -72,11 +76,11 @@
       @click="mobileMenuOpen = false"
     >Story</RouterLink>
     <RouterLink
-      to="/materials"
-      class="font-body text-sm uppercase tracking-widest text-stone-700 hover:text-terracotta transition-colors duration-300"
+      to="/workshop"
+      class="font-body text-sm text-stone-700 tracking-widest uppercase hover:text-terracotta transition-colors duration-300"
       active-class="text-terracotta font-semibold"
       @click="mobileMenuOpen = false"
-    >Materials</RouterLink>
+    >Workshop</RouterLink>
   </div>
 </template>
 
