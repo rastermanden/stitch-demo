@@ -21,7 +21,7 @@
             to="/about"
             class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300"
           >Story</RouterLink>
-          <a href="#" class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300">Workshop</a>
+          <RouterLink to="/materials" class="font-body text-sm text-stone-300 hover:text-sand transition-colors duration-300">Materials</RouterLink>
         </nav>
 
         <!-- Copyright (right) -->
